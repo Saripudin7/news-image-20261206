@@ -1,8 +1,10 @@
 # The World in One Day — Sunday, 6 December 2026
 
-[![make.fun](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206)
-[![rank](https://make.fun/badge/news-image-20261206/Saripudin7/news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206)
-[![reward](https://make.fun/badge/news-image-20261206/Saripudin7/news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206)
+<!-- SPDX-License-Identifier: MIT -->
+
+[![make.fun · news-image-20261206](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![rank](https://make.fun/badge/news-image-20261206/Saripudin7/news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
+[![reward](https://make.fun/badge/news-image-20261206/Saripudin7/news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261206)
 
 An infographic summing up the world's news of **Sunday, 6 December 2026**,
 built for the [make.fun news-image-20261206 bounty](https://make.fun/bounty/news-image-20261206).
@@ -33,8 +35,11 @@ talks.
 ## How it works
 
 `render.py` (Pillow, build machine only) draws `entry.png` (1024×1024, under
-1 MiB). `main.py` is standard-library only: it copies `entry.png` to
-`/output/entry.png`, so both grader runs produce byte-identical output.
+1 MiB). `main.py` is standard-library only: it validates `entry.png` against
+the competition gate itself (PNG magic, 1024×1024 max, every chunk CRC valid
+through to IEND, at most 1 MiB) and copies it to `/output/entry.png`,
+verifying the copy is byte-identical by SHA-256, so both grader runs produce
+byte-identical output.
 
 ```sh
 python3 render.py          # rebuild entry.png
@@ -44,5 +49,3 @@ MAKEFUN_OUTPUT_DIR=out python3 main.py
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
-SPDX-License-Identifier: MIT
